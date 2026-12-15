@@ -24,7 +24,7 @@ Or open `Copyfright.slnx` in Visual Studio, press F5 to play and use Test > Run 
 
 ## Goal
 
-Reach the Public Domain door on the right to win. If the Copyright Cop touches you, you lose. Press R to try again.
+Reach the Public Domain door on the right to win. Floppy has 3 lives, shown as hearts in the top-left corner. Touching the Copyright Cop costs one life (then you are safe for 1 second); losing all 3 means you lose. Press R to try again.
 
 ## Starting point
 
