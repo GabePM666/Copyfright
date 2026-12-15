@@ -9,8 +9,8 @@ namespace Copyfright
         private readonly GraphicsDeviceManager graphics;
         private SpriteBatch spriteBatch;
         private Texture2D pixel;
-        private readonly Player player = new Player(new Vector2(Tuning.PlayerStartX, Tuning.FloorY - Tuning.PlayerHeight));
-        private readonly Guard guard = new Guard(new Vector2(Tuning.GuardMinX, Tuning.FloorY - Tuning.GuardHeight));
+        private SpriteFont font;
+        private readonly GameState state = new GameState();
 
         public Game1()
         {
@@ -33,6 +33,7 @@ namespace Copyfright
             spriteBatch = new SpriteBatch(GraphicsDevice);
             pixel = new Texture2D(GraphicsDevice, 1, 1);
             pixel.SetData(new[] { Color.White });
+            font = Content.Load<SpriteFont>("Font");
         }
 
         protected override void Update(GameTime gameTime)
@@ -49,8 +50,7 @@ namespace Copyfright
             if (keyboard.IsKeyDown(Keys.Right))
                 moveInput += 1f;
 
-            player.Update(dt, moveInput, keyboard.IsKeyDown(Keys.Space));
-            guard.Update(dt, player.Bounds.Center.X);
+            state.Update(dt, moveInput, keyboard.IsKeyDown(Keys.Space), keyboard.IsKeyDown(Keys.R));
 
             base.Update(gameTime);
         }
@@ -61,8 +61,14 @@ namespace Copyfright
 
             spriteBatch.Begin(samplerState: SamplerState.PointClamp);
             spriteBatch.Draw(pixel, new Rectangle(0, (int)Tuning.FloorY, Tuning.WindowWidth, Tuning.WindowHeight - (int)Tuning.FloorY), new Color(60, 66, 90));
-            spriteBatch.Draw(pixel, player.Bounds, Color.Gold);
-            spriteBatch.Draw(pixel, guard.Bounds, Color.Crimson);
+            spriteBatch.Draw(pixel, state.Door.Bounds, Color.ForestGreen);
+            spriteBatch.Draw(pixel, state.Player.Bounds, Color.Gold);
+            spriteBatch.Draw(pixel, state.Guard.Bounds, Color.Crimson);
+
+            if (state.Status == GameStatus.Won)
+                spriteBatch.DrawString(font, "PUBLIC DOMAIN! YOU ARE FREE", new Vector2(Tuning.MessageX, Tuning.MessageY), Color.White);
+            else if (state.Status == GameStatus.Lost)
+                spriteBatch.DrawString(font, "COPYRIGHT STRIKE! PRESS R", new Vector2(Tuning.MessageX, Tuning.MessageY), Color.White);
             spriteBatch.End();
 
             base.Draw(gameTime);

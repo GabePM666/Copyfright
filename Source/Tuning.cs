@@ -36,5 +36,13 @@
         public const float ChaseTestTravel = 110f;
         public const float PatrolTestTravel = 120f;
         public const float GuardTravelTolerance = 2f;
+
+        public const float DoorX = 1100f;
+        public const int DoorWidth = 48;
+        public const int DoorHeight = 64;
+        public const float MessageX = 420f;
+        public const float MessageY = 200f;
+
+        public const int RestartTestFrames = 30;
     }
 }
