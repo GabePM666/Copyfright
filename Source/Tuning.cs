@@ -24,5 +24,17 @@
         public const float GuardMinX = 600f;
         public const float GuardMaxX = 900f;
         public const int GuardTestFrames = 600;
+
+        public const float SightRange = 220f;
+        public const float ChaseSpeed = 110f;
+        public const float ArriveDistance = 12f;
+
+        public const int GuardSenseTestFrames = 120;
+        public const float SightTestInside = 215f;
+        public const float SightTestOutside = 225f;
+        public const int ChaseTestCheckFrame = 60;
+        public const float ChaseTestTravel = 110f;
+        public const float PatrolTestTravel = 120f;
+        public const float GuardTravelTolerance = 2f;
     }
 }

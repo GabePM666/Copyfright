@@ -50,7 +50,7 @@ namespace Copyfright
                 moveInput += 1f;
 
             player.Update(dt, moveInput, keyboard.IsKeyDown(Keys.Space));
-            guard.Update(dt);
+            guard.Update(dt, player.Bounds.Center.X);
 
             base.Update(gameTime);
         }

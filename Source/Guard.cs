@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System;
+using Microsoft.Xna.Framework;
 
 namespace Copyfright
 {
@@ -6,6 +7,8 @@ namespace Copyfright
     {
         public Vector2 Position;
         public float Direction { get; private set; }
+
+        public float CenterX => Position.X + Tuning.GuardWidth / 2f;
 
         public Rectangle Bounds => new Rectangle((int)Position.X, (int)Position.Y, Tuning.GuardWidth, Tuning.GuardHeight);
 
@@ -17,7 +20,29 @@ namespace Copyfright
 
         public void Update(float dt)
         {
-            Position.X += Direction * Tuning.PatrolSpeed * dt;
+            Move(dt, Direction * Tuning.PatrolSpeed);
+        }
+
+        public void Update(float dt, float playerCenterX)
+        {
+            Move(dt, ChooseSpeedX(playerCenterX));
+        }
+
+        private float ChooseSpeedX(float playerCenterX)
+        {
+            float offset = playerCenterX - CenterX;
+            float distance = Math.Abs(offset);
+            if (distance >= Tuning.SightRange) return Direction * Tuning.PatrolSpeed;
+            if (distance < Tuning.ArriveDistance) return 0f;
+            return Math.Sign(offset) * Tuning.ChaseSpeed;
+        }
+
+        private void Move(float dt, float speedX)
+        {
+            if (speedX != 0f)
+                Direction = Math.Sign(speedX);
+
+            Position.X += speedX * dt;
 
             float maxLeft = Tuning.GuardMaxX - Tuning.GuardWidth;
             if (Position.X >= maxLeft)

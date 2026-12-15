@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System;
+using Microsoft.Xna.Framework;
 using Xunit;
 
 namespace Copyfright.Tests
@@ -29,6 +30,44 @@ namespace Copyfright.Tests
             }
 
             Assert.True(turns > 0);
+        }
+
+        [Fact]
+        public void Chases_When_Player_In_Sight()
+        {
+            var guard = new Guard(new Vector2(Tuning.GuardMinX, Tuning.FloorY - Tuning.GuardHeight));
+            float startX = guard.Position.X;
+            float playerCenterX = guard.CenterX + Tuning.SightTestInside;
+            float previousX = guard.Position.X;
+
+            for (int frame = 1; frame <= Tuning.GuardSenseTestFrames; frame++)
+            {
+                previousX = guard.Position.X;
+                guard.Update(Tuning.SimulationStep, playerCenterX);
+
+                if (frame == Tuning.ChaseTestCheckFrame)
+                    Assert.InRange(guard.Position.X - startX, Tuning.ChaseTestTravel - Tuning.GuardTravelTolerance, Tuning.ChaseTestTravel + Tuning.GuardTravelTolerance);
+            }
+
+            Assert.True(Math.Abs(playerCenterX - guard.CenterX) < Tuning.ArriveDistance);
+            Assert.Equal(previousX, guard.Position.X);
+        }
+
+        [Fact]
+        public void Patrols_When_Player_Out_Of_Sight()
+        {
+            var guard = new Guard(new Vector2(Tuning.GuardMinX, Tuning.FloorY - Tuning.GuardHeight));
+            float startX = guard.Position.X;
+            float playerCenterX = guard.CenterX - Tuning.SightTestOutside;
+
+            for (int frame = 0; frame < Tuning.GuardSenseTestFrames; frame++)
+            {
+                float previousX = guard.Position.X;
+                guard.Update(Tuning.SimulationStep, playerCenterX);
+                Assert.True(guard.Position.X > previousX);
+            }
+
+            Assert.InRange(guard.Position.X - startX, Tuning.PatrolTestTravel - Tuning.GuardTravelTolerance, Tuning.PatrolTestTravel + Tuning.GuardTravelTolerance);
         }
     }
 }
