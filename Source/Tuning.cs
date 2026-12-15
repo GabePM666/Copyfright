@@ -44,5 +44,11 @@
         public const float MessageY = 200f;
 
         public const int RestartTestFrames = 30;
+
+        public const string PlayerTexture = "Assets/pip";
+        public const string GuardTexture = "Assets/guard";
+        public const string DoorTexture = "Assets/door";
+        public const string HeartTexture = "Assets/heart";
+        public const string BackgroundTexture = "Assets/background";
     }
 }
