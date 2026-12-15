@@ -54,6 +54,13 @@
         public const int HeartSize = 48;
         public const int HeartMargin = 8;
 
+        public const int MaxHealth = 3;
+        public const float InvulnerableTime = 1f;
+
+        public const int LivesAfterOneHit = 2;
+        public const int HealthTestEarlyFrames = 54;
+        public const int HealthTestLateFrames = 66;
+
         public const string PlayerTexture = "Assets/pip";
         public const string GuardTexture = "Assets/guard";
         public const string DoorTexture = "Assets/door";

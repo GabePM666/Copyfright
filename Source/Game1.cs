@@ -84,7 +84,8 @@ namespace Copyfright
             spriteBatch.Draw(doorTexture, SpriteRect(state.Door.Bounds, Tuning.DoorDrawWidth, Tuning.DoorDrawHeight), Color.White);
             spriteBatch.Draw(playerTexture, SpriteRect(state.Player.Bounds, Tuning.PlayerDrawWidth, Tuning.PlayerDrawHeight), null, Color.White, 0f, Vector2.Zero, playerEffects, 0f);
             spriteBatch.Draw(guardTexture, SpriteRect(state.Guard.Bounds, Tuning.GuardDrawWidth, Tuning.GuardDrawHeight), null, Color.White, 0f, Vector2.Zero, guardEffects, 0f);
-            spriteBatch.Draw(heartTexture, new Rectangle(Tuning.HeartMargin, Tuning.HeartMargin, Tuning.HeartSize, Tuning.HeartSize), Color.White);
+            for (int i = 0; i < state.Lives; i++)
+                spriteBatch.Draw(heartTexture, new Rectangle(Tuning.HeartMargin + i * (Tuning.HeartSize + Tuning.HeartMargin), Tuning.HeartMargin, Tuning.HeartSize, Tuning.HeartSize), Color.White);
 
             string message = null;
             if (state.Status == GameStatus.Won)

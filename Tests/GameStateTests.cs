@@ -22,5 +22,36 @@ namespace Copyfright.Tests
             Assert.Equal(start, state.Player.Position);
             Assert.Equal(GameStatus.Playing, state.Status);
         }
+
+        [Fact]
+        public void Touching_Cop_Removes_One_Life()
+        {
+            var state = new GameState();
+            Assert.Equal(Tuning.MaxHealth, state.Lives);
+
+            state.Player.Position = state.Guard.Position;
+            state.Update(Tuning.SimulationStep, 0f, false, false);
+
+            Assert.Equal(Tuning.LivesAfterOneHit, state.Lives);
+            Assert.Equal(GameStatus.Playing, state.Status);
+        }
+
+        [Fact]
+        public void No_Second_Hit_While_Invulnerable()
+        {
+            var state = new GameState();
+            state.Player.Position = state.Guard.Position;
+
+            for (int frame = 1; frame <= Tuning.HealthTestLateFrames; frame++)
+            {
+                state.Update(Tuning.SimulationStep, 0f, false, false);
+
+                if (frame == Tuning.HealthTestEarlyFrames)
+                    Assert.Equal(Tuning.LivesAfterOneHit, state.Lives);
+            }
+
+            Assert.Equal(Tuning.LivesAfterOneHit - 1, state.Lives);
+            Assert.Equal(GameStatus.Playing, state.Status);
+        }
     }
 }
