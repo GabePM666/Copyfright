@@ -81,10 +81,10 @@ namespace Copyfright
             spriteBatch.Begin(samplerState: SamplerState.PointClamp);
             spriteBatch.Draw(backgroundTexture, new Rectangle(0, 0, Tuning.WindowWidth, Tuning.WindowHeight), Color.White);
             spriteBatch.Draw(pixel, new Rectangle(0, (int)Tuning.FloorY, Tuning.WindowWidth, Tuning.WindowHeight - (int)Tuning.FloorY), new Color(60, 66, 90));
-            spriteBatch.Draw(doorTexture, state.Door.Bounds, Color.White);
-            spriteBatch.Draw(playerTexture, state.Player.Bounds, null, Color.White, 0f, Vector2.Zero, playerEffects, 0f);
-            spriteBatch.Draw(guardTexture, state.Guard.Bounds, null, Color.White, 0f, Vector2.Zero, guardEffects, 0f);
-            spriteBatch.Draw(heartTexture, Vector2.Zero, Color.White);
+            spriteBatch.Draw(doorTexture, SpriteRect(state.Door.Bounds, Tuning.DoorDrawWidth, Tuning.DoorDrawHeight), Color.White);
+            spriteBatch.Draw(playerTexture, SpriteRect(state.Player.Bounds, Tuning.PlayerDrawWidth, Tuning.PlayerDrawHeight), null, Color.White, 0f, Vector2.Zero, playerEffects, 0f);
+            spriteBatch.Draw(guardTexture, SpriteRect(state.Guard.Bounds, Tuning.GuardDrawWidth, Tuning.GuardDrawHeight), null, Color.White, 0f, Vector2.Zero, guardEffects, 0f);
+            spriteBatch.Draw(heartTexture, new Rectangle(Tuning.HeartMargin, Tuning.HeartMargin, Tuning.HeartSize, Tuning.HeartSize), Color.White);
 
             string message = null;
             if (state.Status == GameStatus.Won)
@@ -101,6 +101,11 @@ namespace Copyfright
             spriteBatch.End();
 
             base.Draw(gameTime);
+        }
+
+        private static Rectangle SpriteRect(Rectangle bounds, int width, int height)
+        {
+            return new Rectangle(bounds.Center.X - width / 2, bounds.Bottom - height, width, height);
         }
     }
 }

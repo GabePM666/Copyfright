@@ -4,7 +4,7 @@
     {
         public const int WindowWidth = 1280;
         public const int WindowHeight = 720;
-        public const float FloorY = 440f;
+        public const float FloorY = 600f;
 
         public const float MoveSpeed = 220f;
         public const float Gravity = 1800f;
@@ -44,6 +44,15 @@
         public const float MessageY = 200f;
 
         public const int RestartTestFrames = 30;
+
+        public const int PlayerDrawWidth = 48;
+        public const int PlayerDrawHeight = 72;
+        public const int GuardDrawWidth = 48;
+        public const int GuardDrawHeight = 72;
+        public const int DoorDrawWidth = 72;
+        public const int DoorDrawHeight = 96;
+        public const int HeartSize = 48;
+        public const int HeartMargin = 8;
 
         public const string PlayerTexture = "Assets/pip";
         public const string GuardTexture = "Assets/guard";
