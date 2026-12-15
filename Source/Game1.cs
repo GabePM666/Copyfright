@@ -10,6 +10,7 @@ namespace Copyfright
         private SpriteBatch spriteBatch;
         private Texture2D pixel;
         private readonly Player player = new Player(new Vector2(Tuning.PlayerStartX, Tuning.FloorY - Tuning.PlayerHeight));
+        private readonly Guard guard = new Guard(new Vector2(Tuning.GuardMinX, Tuning.FloorY - Tuning.GuardHeight));
 
         public Game1()
         {
@@ -49,6 +50,7 @@ namespace Copyfright
                 moveInput += 1f;
 
             player.Update(dt, moveInput, keyboard.IsKeyDown(Keys.Space));
+            guard.Update(dt);
 
             base.Update(gameTime);
         }
@@ -60,6 +62,7 @@ namespace Copyfright
             spriteBatch.Begin(samplerState: SamplerState.PointClamp);
             spriteBatch.Draw(pixel, new Rectangle(0, (int)Tuning.FloorY, Tuning.WindowWidth, Tuning.WindowHeight - (int)Tuning.FloorY), new Color(60, 66, 90));
             spriteBatch.Draw(pixel, player.Bounds, Color.Gold);
+            spriteBatch.Draw(pixel, guard.Bounds, Color.Crimson);
             spriteBatch.End();
 
             base.Draw(gameTime);
