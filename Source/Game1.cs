@@ -9,6 +9,7 @@ namespace Copyfright
         private readonly GraphicsDeviceManager graphics;
         private SpriteBatch spriteBatch;
         private Texture2D pixel;
+        private readonly Player player = new Player(new Vector2(Tuning.PlayerStartX, Tuning.FloorY - Tuning.PlayerHeight));
 
         public Game1()
         {
@@ -40,6 +41,15 @@ namespace Copyfright
 
             float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
 
+            KeyboardState keyboard = Keyboard.GetState();
+            float moveInput = 0f;
+            if (keyboard.IsKeyDown(Keys.Left))
+                moveInput -= 1f;
+            if (keyboard.IsKeyDown(Keys.Right))
+                moveInput += 1f;
+
+            player.Update(dt, moveInput, keyboard.IsKeyDown(Keys.Space));
+
             base.Update(gameTime);
         }
 
@@ -49,6 +59,7 @@ namespace Copyfright
 
             spriteBatch.Begin(samplerState: SamplerState.PointClamp);
             spriteBatch.Draw(pixel, new Rectangle(0, (int)Tuning.FloorY, Tuning.WindowWidth, Tuning.WindowHeight - (int)Tuning.FloorY), new Color(60, 66, 90));
+            spriteBatch.Draw(pixel, player.Bounds, Color.Gold);
             spriteBatch.End();
 
             base.Draw(gameTime);
